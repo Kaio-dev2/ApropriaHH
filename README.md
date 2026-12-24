@@ -2,7 +2,7 @@
 
 O ApropriaHH reúne planilhas diárias de horas em um único relatório Excel. Você escolhe a pasta e o período, confere quais arquivos entraram na conta e pode abrir o detalhe de cada ordem de trabalho (OT) com um clique.
 
-**[Baixar para Windows x64](executaveis/ApropriaHH-Windows-x64.zip?raw=true)** · [Abrir o exemplo em Excel](docs/ApropriaHH-demonstracao.xlsx?raw=true) · [Formato de entrada](#formato-de-entrada) · [Executar pelo código](#executar-pelo-código)
+**[Baixar para Windows x64](executaveis/ApropriaHH-Windows-x64.zip?raw=true)** · [Como usar](#como-usar-com-suas-planilhas) · [Abrir o exemplo em Excel](docs/ApropriaHH-demonstracao.xlsx?raw=true) · [Formato de entrada](#formato-de-entrada) · [Executar pelo código](#executar-pelo-código)
 
 ![Relatório de junho com as horas por OT, dia, serviço, situação e setor](docs/dashboard.png)
 
@@ -14,7 +14,27 @@ Eu trabalhava com Excel 2013 e recebia planilhas de apropriação em pastas dife
 
 A parte mais delicada era decidir o que somar. Uma mesma pessoa podia trabalhar em duas OTs no mesmo dia. Já quando chegava uma revisão da planilha, somar as duas versões duplicava as horas da equipe.
 
-Comecei em VBA. Conforme o processamento ficou mais pesado, explorei o mesmo problema em Python, depois em C# e por fim em Java. Em Java, usei Swing e JavaFX para experimentar interfaces diferentes com o mesmo gerador de relatórios.
+## Como usar com suas planilhas
+
+Você pode manter as planilhas na pasta local onde já trabalha. Cada arquivo precisa seguir o [formato de entrada](#formato-de-entrada) e trazer a data no nome. A pasta pode conter vários meses e subpastas por setor, semana ou cliente.
+
+```text
+C:\Apropriacoes\
+├── Aurora\
+│   ├── Aurora 08-06-2026.xlsx
+│   └── Aurora 09-06-2026.xlsx
+└── Horizonte\
+    ├── Horizonte 08-06-2026.xlsx
+    └── Horizonte 09-06-2026.xlsx
+```
+
+1. Abra a interface de sua preferência. Clique em **Escolher pasta** e selecione a pasta principal, neste exemplo `C:\Apropriacoes`. O programa também percorre as subpastas.
+2. Escolha **Mês** e informe `2026-06` para ler junho inteiro. Para um intervalo, use **De** e **Até** no formato `DD-MM-AAAA`. O primeiro e o último dia entram na seleção. Se a tela mostrar os três campos juntos, deixe em branco os que não for usar.
+3. Deixe **Cliente** em branco para incluir todos os setores ou informe o nome que deseja filtrar.
+4. Clique em **Salvar como** para escolher a pasta de destino e o nome do relatório, por exemplo `C:\Relatorios\Junho.xlsx`. Prefira um destino separado das entradas.
+5. Clique em **Gerar relatório**. Confira a aba **Arquivos** para saber quais planilhas entraram na consolidação e consulte **Resumo Diário** para ver as horas em ordem de data.
+
+**A data no nome do arquivo define o período.** O ApropriaHH mantém as planilhas originais onde estão. Para conferir apenas 8 de junho no exemplo acima, preencha **De** e **Até** com `08-06-2026`. O resultado inclui os dois arquivos daquele dia, com 12 lançamentos e 81 horas. Ao receber novas planilhas, salve-as na pasta e gere o relatório novamente.
 
 ## Onde entra a tabela dinâmica?
 
@@ -149,6 +169,10 @@ Os arquivos de Aurora e Horizonte foram criados do zero. Mantenha dados reais, r
 
 ## Desenvolvimento e próximos passos
 
-Defini o problema e as regras de organização dos dados. Usei inteligência artificial na geração do código inicial e na revisão das implementações. Documentei [o caminho de um lançamento até o relatório](docs/arquitetura.md) para facilitar o estudo das três versões.
+Desenvolvi a ideia inicial em VBA para resolver uma dificuldade que eu encontrava no dia a dia. Como a consolidação em VBA estava lenta, quis entender como melhorar o tempo de processamento. Com a ajuda da inteligência artificial, desenvolvi a versão em Python e depois levei a mesma solução para Java e, em seguida, para C#.
+
+Meu objetivo foi estudar e melhorar o desempenho nas três linguagens. Explorei a leitura direta dos arquivos XLSX, o processamento de várias planilhas em paralelo e o uso de cache para evitar reler arquivos sem alterações. Em Java, também experimentei Swing e JavaFX com o mesmo gerador de relatórios.
+
+Eu defini as regras de consolidação e usei a IA para gerar e revisar o código. Para facilitar o estudo das três implementações, documentei [o caminho de um lançamento até o relatório](docs/arquitetura.md).
 
 A próxima etapa é [comparar as apropriações com uma base de horas de referência](docs/comparacao-de-horas.md). Hoje, “Pendentes” representa horas que já foram lançadas e ainda aguardam classificação. Para medir horas faltantes ou excedentes, será necessário conhecer a jornada de referência.
