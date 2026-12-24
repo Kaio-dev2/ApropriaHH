@@ -259,6 +259,11 @@ partial class Program
         }
     }
 
+    // A janela e o terminal compartilham o mesmo cache local por usuário.
+    internal static string CaminhoCache => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+        ".apropriahh_cache_cs.json");
+
     public static void RunConsole(string[] args)
     {
         var sw = System.Diagnostics.Stopwatch.StartNew();
@@ -302,7 +307,7 @@ partial class Program
         if (saida == null) saida = $"relatorio_{d0:dd-MM-yyyy} a {d1:dd-MM-yyyy}.xlsx";
         if (!saida.ToLowerInvariant().EndsWith(".xlsx")) saida += ".xlsx";
 
-        string cachePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".apropriahh_cache_cs.json");
+        string cachePath = CaminhoCache;
         if (limparCache)
         {
             try { if (File.Exists(cachePath)) File.Delete(cachePath); Console.WriteLine("cache removido: " + cachePath); }

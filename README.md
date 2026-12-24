@@ -2,7 +2,18 @@
 
 O ApropriaHH reúne planilhas diárias de horas em um único relatório Excel. Você escolhe a pasta e o período, confere quais arquivos entraram na conta e pode abrir o detalhe de cada ordem de trabalho (OT) com um clique.
 
-**[Baixar para Windows x64](executaveis/ApropriaHH-Windows-x64.zip?raw=true)** · [Como usar](#como-usar-com-suas-planilhas) · [Abrir o exemplo em Excel](docs/ApropriaHH-demonstracao.xlsx?raw=true) · [Formato de entrada](#formato-de-entrada) · [Executar pelo código](#executar-pelo-código)
+[![Baixar Java para Windows x64](docs/baixar-Java.svg)](https://github.com/Kaio-dev2/ApropriaHH/releases/download/v1.0.1/ApropriaHH-Java-Windows-x64.exe) [![Baixar C# para Windows x64](docs/baixar-CSharp.svg)](https://github.com/Kaio-dev2/ApropriaHH/releases/download/v1.0.1/ApropriaHH-CSharp-Windows-x64.exe)
+
+**Escolha uma versão, abra o instalador e mantenha a opção de abrir o aplicativo ao concluir.** Depois, use o atalho da área de trabalho. Os dois instaladores incluem o ambiente necessário e funcionam de forma independente.
+
+| Instalador | Atalhos na área de trabalho | Incluído |
+|---|---|---|
+| [Java para Windows x64](https://github.com/Kaio-dev2/ApropriaHH/releases/download/v1.0.1/ApropriaHH-Java-Windows-x64.exe) | ApropriaHH Java - Swing e ApropriaHH JavaFX | Java 21 e JavaFX |
+| [C# para Windows x64](https://github.com/Kaio-dev2/ApropriaHH/releases/download/v1.0.1/ApropriaHH-CSharp-Windows-x64.exe) | ApropriaHH C# | .NET 8 Desktop |
+
+As versões Swing moderna e JavaFX clássica também ficam no menu Iniciar, em **ApropriaHH**. Para remover um aplicativo, use as configurações de aplicativos do Windows. Os instaladores ainda não têm assinatura digital.
+
+[Como usar](#como-usar-com-suas-planilhas) · [Relatório de exemplo](docs/ApropriaHH-demonstracao.xlsx?raw=true) · [Formato de entrada](#formato-de-entrada) · [Executar pelo código](#executar-pelo-código) · [Python e pacote ZIP](executaveis/)
 
 ![Relatório de junho com as horas por OT, dia, serviço, situação e setor](docs/dashboard.png)
 
@@ -51,8 +62,8 @@ Você também pode criar uma tabela dinâmica usando a tabela **tblDados**, na a
 
 ## Experimente com os dados fictícios
 
-1. Extraia o [pacote Windows](executaveis/ApropriaHH-Windows-x64.zip?raw=true) inteiro e abra **01 - Swing classico.bat**. O pacote inclui o ambiente Java 21.
-2. Em **Escolher pasta**, selecione `exemplos`. Informe o mês `2026-06` e deixe o cliente em branco.
+1. Abra o ApropriaHH pelo atalho que preferir.
+2. Em **Escolher pasta**, selecione `Documentos\ApropriaHH\exemplos`. Informe o mês `2026-06` e deixe o cliente em branco.
 3. Em **Salvar como**, escolha um destino fora da pasta de entrada. Clique em **Gerar relatório**.
 4. Confira os quatro arquivos na aba **Arquivos**. Em **Resumo por OT**, clique em `110` para ver os serviços que compõem as 55,50 horas dessa ordem.
 
@@ -70,18 +81,11 @@ Filtre a matrícula `A001` em 08/06/2026 na aba **Dados Brutos**. A pessoa lanç
 
 Cada OT distinta ganha uma aba. Se a mesma ordem aparecer em vários arquivos, os lançamentos ficam juntos. O resumo preserva o código original mesmo quando o Excel exige encurtar o nome da aba. Para incluir novos arquivos, gere o relatório novamente.
 
-### Interfaces disponíveis
+### Outras formas de executar
 
-Cada atalho abre uma tela independente. Todas permitem escolher a origem e o destino.
+Se preferir usar os atalhos numerados, consulte o [pacote ZIP com as seis interfaces](executaveis/). Ele inclui o inicializador Python. [Veja a tela Swing moderna](docs/swing-moderno.png).
 
-| Atalhos no pacote | Interface | Requisitos |
-|---|---|---|
-| 01 e 02 | Swing clássico e [Swing moderno](docs/swing-moderno.png) | Java incluído |
-| 03 e 04 | JavaFX moderno e clássico | Java incluído |
-| 05 | C# com Windows Forms | .NET Desktop Runtime 8 x64 |
-| 06 | Python com Tkinter | Python 3.10 ou posterior, Tkinter, OpenPyXL e XlsxWriter |
-
-O gerador lê os arquivos XLSX diretamente, sem abrir o Excel. A [nota de distribuição](docs/publicacao.md) detalha os testes realizados e os requisitos de validação no Windows.
+O gerador lê os arquivos XLSX diretamente, sem abrir o Excel. A [nota de distribuição](docs/publicacao.md) detalha os testes realizados e a validação pendente no Windows.
 
 ## Formato de entrada
 

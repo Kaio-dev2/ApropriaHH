@@ -233,22 +233,22 @@ public class JanelaPrincipal : Form
 
     void LimparCache()
     {
-        string pasta = raiz.Text.Trim();
-        if (pasta.Length == 0 || !Directory.Exists(pasta)) { MostrarInfo("Pasta inválida", "Escolha uma pasta existente.", false); return; }
-        Task.Run(() =>
+        if (rodando)
         {
-            try
-            {
-                var p = new System.Diagnostics.Process();
-                p.StartInfo.FileName = "dotnet";
-                p.StartInfo.Arguments = $"\"{AppDomain.CurrentDomain.BaseDirectory}relatorio_cs.dll\" --raiz \"{pasta}\" --limpar-cache";
-                p.StartInfo.UseShellExecute = false;
-                p.StartInfo.CreateNoWindow = true;
-                p.Start(); p.WaitForExit();
-                Invoke(new Action(() => MostrarInfo("Cache", "Cache removido.", true)));
-            }
-            catch (Exception ex) { Invoke(new Action(() => MostrarInfo("Erro", ex.Message, false))); }
-        });
+            MostrarInfo("Cache", "Aguarde o fim da geração do relatório.", false);
+            return;
+        }
+
+        try
+        {
+            // O instalador já inclui o .NET. Não precisamos iniciar outro processo.
+            File.Delete(Program.CaminhoCache);
+            MostrarInfo("Cache", "Cache removido.", true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MostrarInfo("Erro ao limpar o cache", ex.Message, false);
+        }
     }
 
     void EscolherPasta()
