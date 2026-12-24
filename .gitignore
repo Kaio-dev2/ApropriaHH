@@ -1,0 +1,51 @@
+# Dados locais, inclusive relatórios e arquivos temporários do Office
+*.[xX][lL]*
+*.csv
+*.tsv
+*.ods
+*.ser
+*.log
+*.bak
+~$*
+*.tmp
+**/*_PowerBI/
+.apropriahh_cache*
+.relatorio_cache*
+relatorio_log.txt
+privado/
+saida/
+.env*
+# Só estes quatro arquivos de entrada fazem parte da demonstração
+!/exemplos/Aurora/Aurora 08-06-2026.xlsx
+!/exemplos/Aurora/Aurora 09-06-2026.xlsx
+!/exemplos/Horizonte/Horizonte 08-06-2026.xlsx
+!/exemplos/Horizonte/Horizonte 09-06-2026.xlsx
+
+# Dependências, caches e pacotes de distribuição
+*.exe
+*.dll
+*.jar
+*.zip
+*.class
+*.pdb
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+bin/
+obj/
+target/
+dependency-reduced-pom.xml
+dist/
+build/
+runtime/
+.idea/
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Pacotes e resultado fictício revisados para esta versão
+!/executaveis/ApropriaHH-Windows-x64.zip
+!/docs/ApropriaHH-demonstracao.xlsx
