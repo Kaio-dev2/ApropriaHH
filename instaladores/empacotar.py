@@ -9,7 +9,7 @@ def empacotar(versao, origem, destino, compilador):
     origem = origem.resolve()
     destino = destino.resolve()
     destino.mkdir(parents=True, exist_ok=True)
-    executavel = "ApropriaHH.exe" if versao == "Java" else "relatorio_cs.exe"
+    executavel = {"Java": "ApropriaHH.exe", "CSharp": "relatorio_cs.exe", "Python": "pythonw.exe"}[versao]
     if not (origem / executavel).is_file() or not (origem / "exemplos").is_dir():
         raise ValueError("Confira o executável e a pasta de exemplos.")
     arquivos = []
@@ -30,7 +30,7 @@ def empacotar(versao, origem, destino, compilador):
         manifesto.write_text("\n".join(arquivos + pastas[::-1]), encoding="utf-8-sig")
         subprocess.run([
             compilador, "-V2", f"-DFONTE={origem}", f"-DSAIDA={saida}",
-            f"-DMANIFESTO={manifesto}", *(["-DJAVA"] if versao == "Java" else []),
+            f"-DMANIFESTO={manifesto}", f"-D{versao.upper()}",
             str(Path(__file__).resolve().with_name("windows.nsi")),
         ], check=True)
     print(saida)
@@ -38,7 +38,7 @@ def empacotar(versao, origem, destino, compilador):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("versao", choices=["Java", "CSharp"])
+    parser.add_argument("versao", choices=["Java", "CSharp", "Python"])
     parser.add_argument("origem", type=Path)
     parser.add_argument("destino", type=Path)
     parser.add_argument("--compilador", default="makensis")

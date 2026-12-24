@@ -2,18 +2,7 @@
 
 O ApropriaHH reúne planilhas diárias de horas em um único relatório Excel. Você escolhe a pasta e o período, confere quais arquivos entraram na conta e pode abrir o detalhe de cada ordem de trabalho (OT) com um clique.
 
-[![Baixar Java para Windows x64](docs/baixar-Java.svg)](https://github.com/Kaio-dev2/ApropriaHH/releases/download/v1.0.1/ApropriaHH-Java-Windows-x64.exe) [![Baixar C# para Windows x64](docs/baixar-CSharp.svg)](https://github.com/Kaio-dev2/ApropriaHH/releases/download/v1.0.1/ApropriaHH-CSharp-Windows-x64.exe)
-
-**Escolha uma versão, abra o instalador e mantenha a opção de abrir o aplicativo ao concluir.** Depois, use o atalho da área de trabalho. Os dois instaladores incluem o ambiente necessário e funcionam de forma independente.
-
-| Instalador | Atalhos na área de trabalho | Incluído |
-|---|---|---|
-| [Java para Windows x64](https://github.com/Kaio-dev2/ApropriaHH/releases/download/v1.0.1/ApropriaHH-Java-Windows-x64.exe) | ApropriaHH Java - Swing e ApropriaHH JavaFX | Java 21 e JavaFX |
-| [C# para Windows x64](https://github.com/Kaio-dev2/ApropriaHH/releases/download/v1.0.1/ApropriaHH-CSharp-Windows-x64.exe) | ApropriaHH C# | .NET 8 Desktop |
-
-As versões Swing moderna e JavaFX clássica também ficam no menu Iniciar, em **ApropriaHH**. Para remover um aplicativo, use as configurações de aplicativos do Windows. Os instaladores ainda não têm assinatura digital.
-
-[Como usar](#como-usar-com-suas-planilhas) · [Relatório de exemplo](docs/ApropriaHH-demonstracao.xlsx?raw=true) · [Formato de entrada](#formato-de-entrada) · [Executar pelo código](#executar-pelo-código) · [Python e pacote ZIP](executaveis/)
+[Preparar o computador e instalar](#antes-de-instalar-no-windows) · [Como usar](#como-usar-com-suas-planilhas) · [Relatório de exemplo](docs/ApropriaHH-demonstracao.xlsx?raw=true) · [Formato de entrada](#formato-de-entrada) · [Executar pelo código](#executar-pelo-código)
 
 ![Relatório de junho com as horas por OT, dia, serviço, situação e setor](docs/dashboard.png)
 
@@ -180,3 +169,34 @@ Meu objetivo foi estudar e melhorar o desempenho nas três linguagens. Explorei 
 Eu defini as regras de consolidação e usei a IA para gerar e revisar o código. Para facilitar o estudo das três implementações, documentei [o caminho de um lançamento até o relatório](docs/arquitetura.md).
 
 A próxima etapa é [comparar as apropriações com uma base de horas de referência](docs/comparacao-de-horas.md). Hoje, “Pendentes” representa horas que já foram lançadas e ainda aguardam classificação. Para medir horas faltantes ou excedentes, será necessário conhecer a jornada de referência.
+
+## Antes de instalar no Windows
+
+1. **Confira o computador.** Em **Configurações → Sistema → Sobre**, procure **Tipo de sistema**. Estes instaladores são para Windows de 64 bits com processador x64. Cada versão já traz seu ambiente de execução. Para gerar o relatório, você não precisa instalar o Excel.
+2. **Confira as permissões.** Em computador corporativo, confirme com o TI se o aplicativo é permitido. Você precisa conseguir ler a pasta das planilhas e gravar na pasta de destino. Para o primeiro teste, use apenas os exemplos fictícios.
+3. **Escolha uma interface.** As três versões fazem a consolidação. Basta instalar uma delas. Se quiser comparar as interfaces, os programas podem coexistir.
+
+> [!IMPORTANT]
+> **Se o Windows impedir a abertura, pare aqui.** Os instaladores ainda não têm assinatura digital. O [Controle Inteligente de Aplicativos da Microsoft](https://support.microsoft.com/pt-br/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions) pode bloquear um aplicativo sem reputação suficiente e sem assinatura confiável. Uma política da empresa também pode restringir a execução. Mantenha as proteções ativas. Anote a mensagem exata, o nome do arquivo e se o aviso apareceu no instalador ou no atalho. Em máquina gerenciada, encaminhe esses dados ao TI.
+
+| Versão | Interface | Ambiente incluído |
+|---|---|---|
+| Java | Swing e JavaFX com atalhos separados | Java 21 e JavaFX |
+| C# | Windows Forms | .NET 8 Desktop |
+| Python | Tkinter | Python 3.13, Tcl/Tk, OpenPyXL e XlsxWriter |
+
+### Instalação e primeiro relatório
+
+1. Baixe o arquivo da versão escolhida na seção abaixo. Se a execução for permitida, abra o instalador, clique em **Instalar** e mantenha a opção de abrir o aplicativo ao concluir. Depois, use o atalho na área de trabalho ou no menu **Iniciar → ApropriaHH**.
+2. Clique em **Escolher pasta** e selecione `Documentos\ApropriaHH\exemplos`. Informe o mês `2026-06` e deixe o cliente em branco.
+3. Em **Salvar como**, escolha uma pasta fora de `exemplos`. Clique em **Gerar relatório** e confira **24 lançamentos, 164 horas e as abas das OTs 110, 220 e 330**.
+
+Para remover uma versão, use **Configurações → Aplicativos**. Os relatórios em Documentos ficam preservados.
+
+## Downloads para Windows x64
+
+[![Baixar Java para Windows x64](docs/baixar-Java.svg)](https://github.com/Kaio-dev2/ApropriaHH/releases/download/v1.0.2/ApropriaHH-Java-Windows-x64.exe) [![Baixar C# para Windows x64](docs/baixar-CSharp.svg)](https://github.com/Kaio-dev2/ApropriaHH/releases/download/v1.0.2/ApropriaHH-CSharp-Windows-x64.exe) [![Baixar Python para Windows x64](docs/baixar-Python.svg)](https://github.com/Kaio-dev2/ApropriaHH/releases/download/v1.0.2/ApropriaHH-Python-Windows-x64.exe)
+
+[Notas da versão 1.0.2 e somas SHA-256](https://github.com/Kaio-dev2/ApropriaHH/releases/tag/v1.0.2) · [Testes e limitações](docs/publicacao.md)
+
+[Requisitos do pacote ZIP original](executaveis/)

@@ -2,7 +2,7 @@
 
 ## Instaladores Windows x64
 
-A [versão 1.0.1](https://github.com/Kaio-dev2/ApropriaHH/releases/tag/v1.0.1) tem instaladores independentes para Java e C#. Os programas ficam na pasta local de aplicativos do usuário. Os dados de demonstração são copiados para `Documentos\ApropriaHH\exemplos`. Os atalhos usam `Documentos\ApropriaHH` como pasta de trabalho. A desinstalação preserva essa pasta.
+A [versão 1.0.2](https://github.com/Kaio-dev2/ApropriaHH/releases/tag/v1.0.2) tem instaladores independentes para Java, C# e Python. Os arquivos Java e C# são os mesmos da versão 1.0.1. Os programas ficam na pasta local de aplicativos do usuário. Os dados de demonstração são copiados para `Documentos\ApropriaHH\exemplos`. Os atalhos usam `Documentos\ApropriaHH` como pasta de trabalho. A desinstalação preserva essa pasta.
 
 ## Pacote ZIP original
 
@@ -10,7 +10,7 @@ O [pacote para Windows x64](../executaveis/ApropriaHH-Windows-x64.zip?raw=true) 
 
 Para uma nova distribuição, gere os binários a partir dos fontes e use uma pasta limpa. Confira o conteúdo do ZIP, as imagens e os metadados antes do envio. Os quatro arquivos em exemplos e o relatório de demonstração são fictícios. Não substitua esses arquivos por planilhas reais, pois o Git acompanha alterações em arquivos já versionados.
 
-O cache Python fica na pasta de entrada. Java e C# guardam o cache no perfil do usuário. A interface Python também pode criar um log ao lado dos scripts. Use `--raiz exemplos --limpar-cache` para limpar o cache correspondente na implementação escolhida.
+O cache Python fica na pasta de entrada. Java e C# guardam o cache no perfil do usuário. A interface Python também pode criar um log em Documentos/ApropriaHH quando instalada ou ao lado dos scripts na execução pelo código. Use `--raiz exemplos --limpar-cache` para limpar o cache correspondente na implementação escolhida.
 
 ## O que foi verificado
 

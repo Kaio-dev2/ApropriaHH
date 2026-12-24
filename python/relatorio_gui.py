@@ -8,9 +8,19 @@ import tkinter as tk
 from datetime import date
 from tkinter import filedialog, messagebox, ttk
 
-BASE = os.path.dirname(os.path.abspath(__file__))
-SCRIPT = os.path.join(BASE, "gerar_relatorio.py")
-RAIZ_PADRAO = os.path.abspath(os.path.join(BASE, "..", "exemplos"))
+# O atalho usa Documentos/ApropriaHH como diretório de trabalho.
+INSTALADO = "--instalado" in sys.argv
+PASTA_APP = os.path.dirname(os.path.abspath(__file__))
+BASE = os.getcwd() if INSTALADO else PASTA_APP
+SCRIPT = os.path.join(PASTA_APP, "gerar_relatorio.py")
+RAIZ_PADRAO = os.path.join(BASE if INSTALADO else os.path.dirname(BASE), "exemplos")
+PYTHON = sys.executable
+if INSTALADO and os.name == "nt":
+    ambiente = os.path.dirname(sys.executable)
+    os.environ["TCL_LIBRARY"] = os.path.join(ambiente, "tcl", "tcl8.6")
+    os.environ["TK_LIBRARY"] = os.path.join(ambiente, "tcl", "tk8.6")
+    # O gerador precisa de stdout para enviar o progresso à janela.
+    PYTHON = os.path.join(ambiente, "python.exe")
 SEM_JANELA = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
@@ -174,7 +184,7 @@ class App(tk.Tk):
         try:
             subprocess.run(
                 [
-                    sys.executable,
+                    PYTHON, "-E", "-s", "-B",
                     "-X",
                     "utf8",
                     "-u",
@@ -218,7 +228,7 @@ class App(tk.Tk):
         linhas_log = []
         try:
             p = subprocess.Popen(
-                [sys.executable, "-X", "utf8", "-u", SCRIPT] + args,
+                [PYTHON, "-E", "-s", "-B", "-X", "utf8", "-u", SCRIPT] + args,
                 cwd=BASE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,

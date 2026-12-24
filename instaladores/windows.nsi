@@ -11,6 +11,13 @@ SetCompressorDictSize 16
   !define APP "ApropriaHH.exe"
   !define ARG "--classico"
   !define ATALHO "ApropriaHH Java - Swing"
+!else ifdef PYTHON
+  !define ID "Python"
+  !define NOME "ApropriaHH Python"
+  !define APP "pythonw.exe"
+  Var Comando
+  !define ARG "$Comando"
+  !define ATALHO "ApropriaHH Python"
 !else
   !define ID "CSharp"
   !define NOME "ApropriaHH C#"
@@ -41,6 +48,9 @@ ShowInstDetails nevershow
 !insertmacro MUI_LANGUAGE "PortugueseBR"
 
 Function .onInit
+  !ifdef PYTHON
+    StrCpy $Comando '-E -s -B -X utf8 "$INSTDIR\app\relatorio_gui.py" --instalado'
+  !endif
   ${IfNot} ${RunningX64}
     MessageBox MB_OK "Esta versão requer Windows de 64 bits."
     Abort
@@ -59,7 +69,7 @@ Section
   WriteUninstaller "$INSTDIR\Desinstalar.exe"
   WriteRegStr HKCU "${CHAVE}" "DisplayName" "${NOME}"
   WriteRegStr HKCU "${CHAVE}" "DisplayIcon" "$INSTDIR\${APP}"
-  WriteRegStr HKCU "${CHAVE}" "DisplayVersion" "1.0.1"
+  WriteRegStr HKCU "${CHAVE}" "DisplayVersion" "1.0.2"
   WriteRegStr HKCU "${CHAVE}" "UninstallString" '"$INSTDIR\Desinstalar.exe"'
   WriteRegDWORD HKCU "${CHAVE}" "NoModify" 1
   WriteRegDWORD HKCU "${CHAVE}" "NoRepair" 1
